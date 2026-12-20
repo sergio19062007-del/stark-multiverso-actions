@@ -5,7 +5,8 @@ universos = {
     "Tierra-616": ["Iron Man", "Thor", "Hulk"],
     "Tierra-838": ["Doctor Strange", "Capitana Marvel"],
     "Tierra-199999": ["Spider-Man", "Ant-Man"],
-    "Tierra-1610": ["Miles Morales", "Gwen Stacy"]
+    "Tierra-1610": ["Miles Morales", "Gwen Stacy"],
+    "Wakanda": ["Black Panther", "Shuri"]
 }
 
 
