@@ -5,6 +5,7 @@ from multiverso import (
     contar_heroes,
     agregar_heroe,
     existe_heroe,
+    transferir_heroe,
     universos
 )
 
@@ -62,6 +63,22 @@ class TestMultiverso(unittest.TestCase):
         self.assertEqual(
             obtener_heroes("Tierra-50"), ["Hawkeye"]
         )
+
+    def test_transferir_heroe(self):
+        resultado = transferir_heroe("Tierra-616", "Tierra-838", "Thor")
+        self.assertTrue(resultado)
+        self.assertFalse(existe_heroe("Tierra-616", "Thor"))
+        self.assertTrue(existe_heroe("Tierra-838", "Thor"))
+
+    def test_transferir_heroe_inexistente(self):
+        resultado = transferir_heroe("Tierra-616", "Tierra-838", "Deadpool")
+        self.assertFalse(resultado)
+        self.assertEqual(contar_heroes("Tierra-838"), 2)
+
+    def test_transferir_a_universo_nuevo(self):
+        transferir_heroe("Tierra-199999", "Tierra-50", "Ant-Man")
+        self.assertEqual(obtener_heroes("Tierra-50"), ["Ant-Man"])
+        self.assertEqual(contar_heroes("Tierra-199999"), 1)
 
 
 if __name__ == "__main__":

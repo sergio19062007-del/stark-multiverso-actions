@@ -34,6 +34,15 @@ def existe_heroe(universo, heroe):
     return heroe in obtener_heroes(universo)
 
 
+def transferir_heroe(origen, destino, heroe):
+    """Mueve un héroe de un universo a otro."""
+    if not existe_heroe(origen, heroe):
+        return False
+    universos[origen].remove(heroe)
+    agregar_heroe(destino, heroe)
+    return True
+
+
 if __name__ == "__main__":
     print("=== SISTEMA STARK MULTIVERSO ===")
     for nombre in universos:
