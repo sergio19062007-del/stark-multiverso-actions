@@ -26,3 +26,9 @@ python -m unittest discover -s tests -v
 ## Estado
 
 Proyecto en construcción.
+
+## Automatización
+
+Cada push o Pull Request hacia main ejecuta STARK-CI:
+validación de sintaxis, pruebas unitarias e informe descargable.
+La rama main está protegida y solo acepta cambios por Pull Request.
