@@ -57,6 +57,12 @@ class TestMultiverso(unittest.TestCase):
             existe_heroe("Tierra-1610", "Miles Morales")
         )
 
+    def test_agregar_en_universo_nuevo(self):
+        agregar_heroe("Tierra-50", "Hawkeye")
+        self.assertEqual(
+            obtener_heroes("Tierra-50"), ["Hawkeye"]
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
